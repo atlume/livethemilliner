@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow"><!-- TEST PHASE: delete this line at launch -->
+<title>The Milliner · Explore · 410 Main Street, Orange NJ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Inside The Milliner, 410 Main Street, Orange NJ: the lobby, business center, spa and homes, designed by Kivi Weber Design Group.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="form.css">
+<style>
+/* Explore page: the Kivi Weber interiors. Linked from the priority list page.
+   Shared styles copied from priority.html. The Milliner priority list. One page: a street photo with people, a typed-in email line
+   instead of a button, a slow brand band, an editorial gallery of Kivi Weber's designs that
+   unveils on scroll, then the priority list card. Motion is limited to four moments. */
+:root {
+  --oxblood:#652025; --oxblood-deep:#4A1519; --rose:#844B51; --ivory:#F5EFE3; --cream:#E9DDC7; --linen:#DACFBD;
+  --gold:#D6B26C; --ink:#1A1617; --body:#4a3c38;
+  --display:'Country Club','Instrument Serif',Georgia,serif;
+  --script:'Country Club Script','Pinyon Script',cursive;
+  --serif:'Bilena','Cormorant Garamond',Georgia,serif;
+  --sans:'Prodigy Sans','Jost','Helvetica Neue',Arial,sans-serif;
+  --padl:max(clamp(20px,4vw,56px), env(safe-area-inset-left,0px));
+  --padr:max(clamp(20px,4vw,56px), env(safe-area-inset-right,0px));
+  --ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:light;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--ivory); color:var(--oxblood); font:500 18px/1.6 var(--serif); -webkit-font-smoothing:antialiased; }
+img { display:block; max-width:100%; }
+a { color:inherit; }
+:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.hero :focus-visible, .dock:focus-visible { outline-color:var(--gold); }
+.wrap { max-width:1320px; margin-inline:auto; padding-left:var(--padl); padding-right:var(--padr); }
+.cap { font:500 11px/1.4 var(--sans); letter-spacing:.2em; text-transform:uppercase; }
+
+/* text links with a drawn underline, used instead of filled buttons */
+.tl { display:inline-flex; align-items:center; gap:12px; text-decoration:none; padding:6px 0; position:relative; white-space:nowrap;
+  font:500 12px/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; }
+.tl::after { content:""; position:absolute; left:0; right:0; bottom:0; height:1px; background:currentColor; transform-origin:left; transition:transform .5s var(--ease); }
+.tl:hover::after { transform:scaleX(.35); }
+.tl .arr { display:inline-block; transition:transform .5s var(--ease); }
+.tl:hover .arr { transform:translateX(5px); }
+
+/* slim bar after the opening (desktop) / bottom strip (phone) */
+.bar { position:fixed; z-index:10; top:0; left:0; right:0; display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:max(12px, env(safe-area-inset-top,0px)) var(--padr) 12px var(--padl);
+  background:rgba(245,239,227,.95); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border-bottom:1px solid rgba(101,32,37,.16);
+  transform:translateY(-105%); visibility:hidden; transition:transform .45s var(--ease), visibility 0s .45s; }
+.bar.on { transform:none; visibility:visible; transition:transform .45s var(--ease); }
+.bar-name { text-decoration:none; font:400 24px/1 var(--display); text-transform:uppercase; letter-spacing:.03em; }
+.bar .tl { transition:opacity .3s; }
+.bar.at-card .tl { opacity:0; pointer-events:none; }
+.dock { display:none; }
+
+/* ---------- opening ---------- */
+.hero { position:relative; min-height:100vh; min-height:100svh; color:var(--ivory); background:var(--ink); overflow:hidden; }
+.hero .photo { position:absolute; inset:0; }
+.hero .bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 50%; }
+.hero .shade { position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:linear-gradient(180deg, rgba(26,22,23,.5) 0%, rgba(26,22,23,0) 22%),
+             linear-gradient(0deg, rgba(26,22,23,.62) 0%, rgba(26,22,23,0) 34%),
+             linear-gradient(90deg, rgba(26,22,23,.5) 0%, rgba(26,22,23,.18) 34%, rgba(26,22,23,0) 52%),
+             radial-gradient(60% 50% at 18% 78%, rgba(26,22,23,.55), rgba(26,22,23,0)); }
+.hero-in { position:relative; z-index:2; min-height:100vh; min-height:100svh; display:grid; grid-template-rows:auto 1fr auto;
+  padding-top:max(22px, env(safe-area-inset-top,0px)); padding-bottom:max(34px, env(safe-area-inset-bottom,0px)); }
+.top { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
+.h1logo { margin:0; line-height:0; }
+.logo { width:clamp(124px,10vw,150px); height:auto; }
+.top .tl { color:var(--ivory); }
+.lead { max-width:560px; }
+.headline { margin:0 0 14px; font-weight:400; text-shadow:0 2px 30px rgba(26,22,23,.4); }
+.mask { display:block; overflow:hidden; padding-bottom:.06em; }
+.ln { display:block; }
+.headline .sw { font:400 clamp(56px,5.8vw,92px)/1.05 var(--script); color:var(--gold); padding-left:.12em; }
+.headline .sc { font:400 clamp(52px,5.8vw,92px)/.92 var(--display); text-transform:uppercase; letter-spacing:.01em; margin-left:.9em; }
+.headline .sw2 { margin:-.12em 0 0 3.2em; }
+.js .ln { transform:translateY(105%); animation:rise 1.1s var(--ease) forwards; }
+.js .mask:nth-child(2) .ln { animation-delay:.12s; }
+.js .mask:nth-child(3) .ln { animation-delay:.24s; }
+@keyframes rise { to { transform:none; } }
+.where { text-wrap:balance; margin:0 0 26px; font:500 19px/1.45 var(--serif); color:rgba(245,239,227,.9); text-shadow:0 1px 14px rgba(26,22,23,.6); }
+
+/* the email line typed straight onto the photo */
+.quick { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:18px; border-bottom:1px solid rgba(245,239,227,.7); padding-bottom:4px; max-width:520px; }
+.quick:focus-within { border-bottom-color:var(--gold); }
+.quick label { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+.quick input { width:100%; background:transparent; border:0; color:var(--ivory); padding:10px 0; font:400 18px/1.3 var(--sans); border-radius:0; }
+.quick input::placeholder { color:rgba(245,239,227,.7); }
+.quick input:focus { outline:none; }
+.quick button { appearance:none; background:none; border:0; color:var(--gold); cursor:pointer; padding:10px 0; display:inline-flex; gap:12px; align-items:center;
+  font:500 12px/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; white-space:nowrap; }
+.quick button .arr { transition:transform .5s var(--ease); }
+.quick button:hover .arr { transform:translateX(5px); }
+.quick-err { min-height:20px; margin:8px 0 0; font:400 13px/1.4 var(--sans); color:#F3C3B4; }
+.quick-note { margin:4px 0 0; font:300 13px/1.5 var(--sans); color:rgba(245,239,227,.72); }
+
+/* ---------- slow brand band ---------- */
+.band { background:var(--oxblood); color:var(--ivory); overflow:hidden; border-block:1px solid var(--oxblood-deep); }
+.band-track { display:flex; width:max-content; animation:slide 60s linear infinite; }
+.band-track span { display:flex; align-items:center; gap:34px; padding:18px 34px 18px 0; white-space:nowrap; font:400 clamp(22px,2.2vw,30px)/1 var(--display); text-transform:uppercase; letter-spacing:.04em; }
+.band-track i { width:10px; height:15px; background:var(--gold); clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); flex:none; }
+.band-track em { font:400 1.15em/1 var(--script); text-transform:none; font-style:normal; color:var(--gold); }
+@keyframes slide { to { transform:translateX(-50%); } }
+
+/* ---------- intro ---------- */
+.intro { padding-block:clamp(72px,9vw,128px) clamp(48px,6vw,80px); display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:clamp(28px,5vw,80px); align-items:end; }
+.lockup { margin:0; font:400 clamp(46px,6.2vw,96px)/.95 var(--display); text-transform:uppercase; color:var(--oxblood); }
+.lockup .sw { font:400 1.08em/1 var(--script); text-transform:none; color:var(--rose); }
+.lockup .l2 { display:block; padding-left:1.1em; }
+.intro p { margin:0 0 18px; max-width:34ch; font:500 clamp(19px,1.7vw,22px)/1.5 var(--serif); color:var(--body); }
+.intro .tl { color:var(--oxblood); }
+
+/* ---------- gallery: editorial grid, photos unveil on scroll ---------- */
+.gal { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:clamp(14px,2vw,28px); row-gap:clamp(40px,5vw,76px); }
+.gal figure { margin:0; }
+.gal .ph { overflow:hidden; background:var(--linen); }
+.gal img { width:100%; height:100%; object-fit:cover; }
+.gal figcaption { margin-top:12px; font:500 12px/1.4 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--rose); }
+.f1 { grid-column:1 / -1; } .f1 .ph { aspect-ratio:2000/914; }
+.f2 { grid-column:1 / 5; } .f2 .ph { aspect-ratio:3/4; }
+.f3 { grid-column:5 / 13; align-self:end; } .f3 .ph { aspect-ratio:2000/833; }
+.f4 { grid-column:2 / 7; } .f4 .ph { aspect-ratio:4/5; }
+.f5 { grid-column:7 / 13; align-self:center; } .f5 .ph { aspect-ratio:4/3; }
+.f6 { grid-column:3 / 12; } .f6 .ph { aspect-ratio:16/9; }
+.gal figcaption b { display:block; margin-bottom:4px; }
+.gal figcaption span { display:block; max-width:46ch; font:500 16px/1.45 var(--serif); letter-spacing:0; text-transform:none; color:var(--body); }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; margin:0; }
+.js .gal .ph { clip-path:inset(14% 0 0 0); transition:clip-path 1.2s var(--ease); }
+.js .gal figure.in .ph { clip-path:inset(0); }
+.credit { margin:clamp(36px,4vw,56px) 0 0; font:300 13px/1.5 var(--sans); color:rgba(74,60,56,.85); }
+
+/* ---------- priority list card ---------- */
+.reply { margin-top:clamp(72px,9vw,128px); background:var(--oxblood) url(img/harlequin-tonal.svg) 0 0/48px 72px; padding:clamp(56px,7vw,104px) var(--padr) clamp(56px,7vw,104px) var(--padl); }
+/* the form is a hat-box label: notched corners, a double oxblood rule inside, crest on top */
+.card { --notch:20px; position:relative; scroll-margin-top:84px; max-width:600px; margin-inline:auto; background:var(--ivory);
+  padding:clamp(36px,4.4vw,58px) clamp(26px,3.8vw,52px) clamp(32px,4vw,50px);
+  clip-path:polygon(var(--notch) 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% calc(100% - var(--notch)), calc(100% - var(--notch)) 100%, var(--notch) 100%, 0 calc(100% - var(--notch)), 0 var(--notch)); }
+.card::before, .card::after { content:""; position:absolute; pointer-events:none; border:1px solid var(--oxblood); }
+.card::before { inset:10px; } .card::after { inset:14px; opacity:.55; }
+.card-top { display:flex; flex-direction:column; align-items:center; gap:12px; margin-bottom:14px; }
+.card-top svg { width:34px; height:40px; flex:none; }
+.card-top .rule { display:flex; align-items:center; gap:12px; width:100%; max-width:340px; color:var(--rose); }
+.card-top .rule::before, .card-top .rule::after { content:""; flex:1; height:1px; background:var(--gold); }
+.card .rsvp, .card .kindly { text-align:center; }
+.card .rsvp .sw { padding-left:0; }
+.rsvp { margin:0 0 10px; font-weight:400; }
+.rsvp .sw { display:block; font:400 clamp(50px,5vw,64px)/1 var(--script); color:var(--rose); padding-left:.18em; }
+.rsvp .sc { display:block; font:400 clamp(30px,3vw,40px)/1 var(--display); text-transform:uppercase; letter-spacing:.03em; margin-top:-.12em; }
+.kindly { margin:0 0 24px; font:italic 500 19px/1.45 var(--serif); color:var(--body); }
+.card.wl { --f-fg:var(--ink); --f-mute:rgba(101,32,37,.82); --f-line:rgba(101,32,37,.3); --f-line-hi:rgba(101,32,37,.6);
+  --f-accent:var(--oxblood); --f-btn-bg:var(--oxblood); --f-btn-fg:var(--ivory); --f-btn-hi:var(--oxblood-deep);
+  --f-on-bg:var(--oxblood); --f-on-fg:var(--ivory); --f-err:#A2332B; --f-opt-bg:#fff; --f-ph:rgba(26,22,23,.35); }
+.card .field > label, .card legend { font:600 15px/1.3 var(--serif); letter-spacing:0; text-transform:none; color:var(--oxblood); }
+.card .opt { font:italic 500 14px/1 var(--serif); }
+.card .submit { display:flex; justify-content:center; gap:12px; background:none; color:var(--oxblood); border-top:1px solid var(--oxblood); border-bottom:1px solid var(--oxblood); }
+.card .submit:hover { background:var(--oxblood); color:var(--ivory); }
+.card .fine { text-align:center; opacity:1; }
+.done { text-align:center; display:grid; gap:16px; justify-items:center; padding-block:16px; }
+.done p { margin:0; font:500 19px/1.5 var(--serif); color:var(--body); max-width:34ch; }
+
+/* ---------- footer ---------- */
+footer { background:var(--oxblood-deep); color:rgba(245,239,227,.7); }
+.foot { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:28px; padding-block:48px calc(44px + env(safe-area-inset-bottom,0px)); font:300 13px/1.6 var(--sans); }
+.foot .flogo { width:170px; }
+.foot address { font-style:normal; font-size:14px; }
+.foot address b { display:block; color:var(--ivory); font-weight:500; }
+.credits { display:grid; gap:10px; font-size:13px; line-height:1.7; color:rgba(245,239,227,.6); }
+.by { display:flex; align-items:center; gap:14px; color:rgba(245,239,227,.7); }
+.by img { width:82px; }
+.eho { display:flex; align-items:center; gap:10px; font-size:12px; }
+.eho svg { width:30px; height:30px; }
+.legal { flex-basis:100%; margin:0; border-top:1px solid rgba(245,239,227,.14); padding-top:18px; font-size:12px; color:rgba(245,239,227,.72); }
+
+@media (max-width:900px) {
+  .intro { grid-template-columns:minmax(0,1fr); align-items:start; }
+  .gal { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:34px; }
+  .gal figure { grid-column:1 / -1; align-self:start; }
+  .f1 .ph { aspect-ratio:4/3; } .f2 .ph { aspect-ratio:16/10; } .f3 .ph { aspect-ratio:16/10; } .f4 .ph { aspect-ratio:4/5; }
+  .gal figcaption span { font-size:15px; }
+}
+@media (max-width:700px) {
+  /* phone: photo on top, oxblood panel underneath, both on the first screen */
+  .hero { min-height:0; display:grid; grid-template-rows:auto auto; background:var(--oxblood-deep); }
+  .hero .photo { position:relative; height:58svh; min-height:360px; overflow:hidden; }
+  .hero .bg { object-position:56% 50%; }
+  .hero .shade { background:linear-gradient(180deg, rgba(26,22,23,.55) 0%, rgba(26,22,23,0) 30%), linear-gradient(0deg, var(--oxblood-deep) 0%, rgba(74,21,25,0) 32%); }
+  .hero-in { position:static; min-height:0; display:block; padding:0; }
+  .top { position:absolute; z-index:3; top:0; left:0; right:0; padding:max(18px, env(safe-area-inset-top,0px)) var(--padr) 0 var(--padl); }
+  .top .tl { display:none; }
+  .lead { position:relative; z-index:2; max-width:none; margin-top:-64px; padding:0 var(--padr) max(28px, env(safe-area-inset-bottom,0px)) var(--padl); }
+  .headline .sw { font-size:clamp(50px,14vw,64px); }
+  .headline .sc { font-size:clamp(44px,12.4vw,58px); margin-left:.6em; }
+  .where { font-size:17px; margin-bottom:18px; }
+  .quick { grid-template-columns:minmax(0,1fr); gap:0; border-bottom:0; padding:0; }
+  .quick input { border-bottom:1px solid rgba(245,239,227,.7); }
+  .quick button { justify-self:start; margin-top:12px; }
+  .bar { display:none; }
+  .dock { position:fixed; z-index:10; left:0; right:0; bottom:0; display:flex; justify-content:space-between; align-items:center;
+    padding:14px var(--padr) max(14px, env(safe-area-inset-bottom,0px)) var(--padl); background:var(--oxblood); color:var(--ivory); text-decoration:none;
+    font:500 12px/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; border-top:1px solid rgba(214,178,108,.5);
+    transform:translateY(105%); visibility:hidden; transition:transform .45s var(--ease), visibility 0s .45s; }
+  .dock.on { transform:none; visibility:visible; transition:transform .45s var(--ease); }
+  .foot { flex-direction:column; align-items:flex-start; padding-bottom:calc(90px + env(safe-area-inset-bottom,0px)); }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  .hero .bg, .band-track { animation:none; }
+  .js .ln { animation:none; transform:none; }
+  .js .gal .ph, .js .gal .ph img { clip-path:none; transform:none; transition:none; }
+  .bar, .bar.on, .dock, .tl::after, .tl .arr { transition:none; }
+}
+
+/* explore page */
+.ex-top { display:flex; justify-content:space-between; align-items:center; gap:16px; padding-top:max(26px, env(safe-area-inset-top,0px)); padding-bottom:20px; border-bottom:1px solid rgba(101,32,37,.18); }
+.ex-logo img { height:28px; width:auto; }
+.ex-top .tl { color:var(--oxblood); }
+.ex-head { padding-block:clamp(56px,8vw,112px) clamp(40px,5vw,64px); }
+.ex-kick { margin:0 0 18px; color:var(--rose); }
+.ex-head .lockup { font-size:clamp(50px,7vw,110px); }
+.ex-lede { margin:22px 0 0; max-width:40ch; font:500 clamp(19px,1.7vw,22px)/1.5 var(--serif); color:var(--body); }
+.ex-end { padding-block:clamp(72px,9vw,120px); display:grid; justify-items:center; gap:18px; text-align:center; }
+.ex-end p { margin:0; max-width:30ch; font:500 clamp(22px,2.2vw,28px)/1.35 var(--serif); color:var(--oxblood); }
+.ex-end .tl { color:var(--oxblood); }
+.f6 { grid-column:7 / 13; align-self:center; } .f6 .ph { aspect-ratio:4/3; }
+@media (max-width:600px) { .ex-top .tl { font-size:10.5px; letter-spacing:.16em; } .ex-logo img { height:26px; } }
+.legal a { color:inherit; text-underline-offset:3px; }
+@media (max-width:700px) { .tl { min-height:44px; } }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+
+<header class="ex-top wrap">
+  <a href="priority.html" class="ex-logo" aria-label="The Milliner, back to the priority list"><img src="img/nwg-wordmark-oxblood.svg" alt="The Milliner"></a>
+  <a class="tl" href="priority.html#rsvp">Join the priority list <span class="arr" aria-hidden="true">&rarr;</span></a>
+</header>
+
+<main>
+  <section class="ex-head wrap">
+    <p class="cap ex-kick">410 Main Street &middot; Orange, New Jersey</p>
+    <h1 class="lockup" id="exTitle"><span class="sw">Explore</span> the <span class="l2">Milliner</span></h1>
+    <p class="ex-lede">Inside the building: the lobby, a business center, the spa and the homes. Interiors by Kivi Weber Design Group.</p>
+  </section>
+
+  <section class="wrap" aria-labelledby="exTitle">
+    <div class="gal">
+      <figure class="f1"><div class="ph"><img src="img/kw-lobby-wide.jpg" srcset="img/kw-lobby-wide-900.jpg 900w, img/kw-lobby-wide.jpg 2000w" sizes="(max-width:900px) 100vw, 1220px" alt="The lobby: tufted leather Chesterfields under a canopy of trailing greenery, the reception desk with vintage hats, and windows onto Main Street" loading="eager" fetchpriority="high" style="object-position:50% 50%"></div><figcaption><b>The lobby</b><span>Leather Chesterfields under a canopy of greenery, with vintage hats and millinery prints at the reception desk.</span></figcaption></figure>
+      <figure class="f2"><div class="ph"><img src="img/ph-hats.jpg" srcset="img/ph-hats-700.jpg 700w, img/ph-hats.jpg 1200w" sizes="(max-width:900px) 100vw, 400px" alt="Hats under glass domes on black pedestals, lit by copper pendant lamps" loading="lazy" style="object-position:50% 55%"></div><figcaption><b>The hat gallery</b><span>Hats under glass, lit like a museum.</span></figcaption></figure>
+      <figure class="f3"><div class="ph"><img src="img/kw-business.jpg" srcset="img/kw-business-900.jpg 900w, img/kw-business.jpg 2000w" sizes="(max-width:900px) 100vw, 820px" alt="Business center: a timber conference table with white chairs before a burgundy harlequin wall, leather lounge chairs and a large window" loading="lazy"></div><figcaption><b>Business center</b><span>Conference room, private offices and a laptop bar, set against a burgundy harlequin wall.</span></figcaption></figure>
+      <figure class="f4"><div class="ph"><img src="img/kw-kitchen-side.jpg" srcset="img/kw-kitchen-side-700.jpg 700w, img/kw-kitchen-side.jpg 1189w" sizes="(max-width:900px) 100vw, 520px" alt="Apartment kitchen seen from the side: a black stone waterfall island with burgundy leather stools, timber upper cabinets, a gas range and glass pendants" loading="lazy" style="object-position:50% 55%"></div><figcaption><b>The homes</b><span>Timber cabinets, a black stone waterfall island and burgundy leather stools. Model kitchen shown; finishes vary.</span></figcaption></figure>
+      <figure class="f6"><div class="ph"><img src="img/kw-spa-lounge.jpg" srcset="img/kw-spa-lounge-900.jpg 900w, img/kw-spa-lounge.jpg 1671w" sizes="(max-width:900px) 100vw, 620px" alt="Spa lounge: wooden loungers with burgundy pillows against a sculpted stone wall under warm cove light" loading="lazy" style="object-position:50% 70%"></div><figcaption><b>The spa</b><span>A stone-wall lounge, hot tub, barrel cold tub, sauna and rain showers.</span></figcaption></figure>
+    </div>
+    <p class="credit">Interior renderings by Kivi Weber Design Group. Designs may change.</p>
+  </section>
+
+  <section class="ex-end wrap">
+    <img class="ex-crest" src="img/nwg-crest-oxblood.svg" alt="" width="40" height="58">
+    <p>Floor plans, pricing and tour dates go to the priority list first.</p>
+    <a class="tl" href="priority.html#rsvp">Join the priority list <span class="arr" aria-hidden="true">&rarr;</span></a>
+  </section>
+</main>
+
+<footer>
+  <div class="foot wrap">
+    <img class="flogo" src="img/nwg-lockup-ivory.svg" alt="The Milliner. Signature Residences, 410 Main Street.">
+    <address><b>The Milliner</b>410 Main Street, Orange, NJ 07050<br>livethemilliner.com</address>
+    <div class="credits">
+      <div class="by"><span>A project by</span><img src="img/atlume-cream.png" alt="Atlume"></div>
+      <span>Architecture &middot; John Saracco Architect<br>Interiors &middot; Kivi Weber Design Group</span>
+    </div>
+    <div class="eho">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 2 13h3v15h22V13h3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 16h12M10 21h12" stroke="currentColor" stroke-width="2.2"/></svg>
+      <span>Equal Housing<br>Opportunity</span>
+    </div>
+    <p class="legal">All sources of lawful income are welcome, including housing vouchers. Reasonable accommodations are available on request. Renderings are artist&rsquo;s concepts and may change. Layouts, amenities, features and timing are subject to change without notice. This is not an offer to lease. <a href="privacy.html">Privacy &amp; SMS terms</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var figs = [].slice.call(document.querySelectorAll('.gal figure'));
+  if (!('IntersectionObserver' in window)) { figs.forEach(function (f) { f.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -10% 0px' });
+  figs.forEach(function (f) { io.observe(f); });
+})();
+</script>
+</html>
