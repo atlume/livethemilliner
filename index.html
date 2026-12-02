@@ -71,8 +71,10 @@ a { color:inherit; }
 .top { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
 .h1logo { margin:0; line-height:0; }
 .logo-s { display:none; }
-.logo { width:clamp(170px,15vw,230px); height:auto; }
+.logo { width:clamp(210px,16vw,260px); height:auto; }
 .top .tl { color:var(--ivory); }
+.toplinks { display:flex; gap:clamp(20px,2.6vw,36px); align-items:center; }
+.intro .links { display:flex; flex-wrap:wrap; gap:14px 34px; }
 .lead { max-width:560px; }
 .headline { margin:0 0 14px; font-weight:400; text-shadow:0 2px 30px rgba(26,22,23,.4); }
 .mask { display:block; overflow:hidden; padding-bottom:.06em; }
@@ -183,12 +185,16 @@ a { color:inherit; }
 /* ---------- footer ---------- */
 footer { background:var(--oxblood-deep); color:rgba(245,239,227,.7); }
 .foot { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:28px; padding-block:48px calc(44px + env(safe-area-inset-bottom,0px)); font:300 13px/1.6 var(--sans); }
-.foot .flogo { width:170px; }
+.foot .flogo { width:240px; }
 .foot address { font-style:normal; font-size:14px; }
 .foot address b { display:block; color:var(--ivory); font-weight:500; }
-.credits { display:grid; gap:10px; font-size:13px; line-height:1.7; color:rgba(245,239,227,.6); }
-.by { display:flex; align-items:center; gap:14px; color:rgba(245,239,227,.7); }
-.by img { width:82px; }
+.credits { display:grid; gap:20px; justify-items:start; }
+.by { display:grid; gap:14px; justify-items:start; }
+.by span { font:500 10.5px/1 var(--sans); letter-spacing:.24em; text-transform:uppercase; color:rgba(245,239,227,.6); }
+.by img { width:172px; height:auto; display:block; }
+.team { display:grid; grid-template-columns:auto auto; justify-content:start; gap:4px 20px; margin:0; padding-top:16px; border-top:1px solid rgba(245,239,227,.16); }
+.team dt { font:500 10px/22px var(--sans); letter-spacing:.22em; text-transform:uppercase; color:rgba(245,239,227,.55); }
+.team dd { margin:0; font:300 14px/22px var(--sans); color:rgba(245,239,227,.85); }
 .eho { display:flex; align-items:center; gap:10px; font-size:12px; }
 .eho svg { width:30px; height:30px; }
 .legal { flex-basis:100%; margin:0; border-top:1px solid rgba(245,239,227,.14); padding-top:18px; font-size:12px; color:rgba(245,239,227,.72); }
@@ -271,7 +277,7 @@ footer { background:var(--oxblood-deep); color:rgba(245,239,227,.7); }
     <div class="hero-in wrap">
       <div class="top">
         <h1 class="h1logo"><img class="logo" src="img/nwg-lockup-ivory.svg" alt="The Milliner. Signature Residences, 410 Main Street."><img class="logo-s" src="img/nwg-wordmark-ivory.svg" alt="The Milliner"></h1>
-        <a class="tl" href="explore.html">Explore <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <nav class="toplinks" aria-label="Pages"><a class="tl" href="story.html">The Story</a><a class="tl" href="explore.html">Explore <span class="arr" aria-hidden="true">&rarr;</span></a></nav>
       </div>
       <div></div>
       <div class="lead">
@@ -302,7 +308,7 @@ footer { background:var(--oxblood-deep); color:rgba(245,239,227,.7); }
     <h2 class="lockup" id="introTitle"><span class="sw">Life</span> made to <span class="l2"><span class="sw">Measure</span></span></h2>
     <div>
       <p>Studios, one, two and three bedroom rentals on Main Street. The priority list gets floor plans, pricing and tour dates first.</p>
-      <a class="tl" href="explore.html">Explore The Milliner <span class="arr" aria-hidden="true">&rarr;</span></a>
+      <div class="links"><a class="tl" href="explore.html">Explore The Milliner <span class="arr" aria-hidden="true">&rarr;</span></a><a class="tl" href="story.html">What is a milliner? <span class="arr" aria-hidden="true">&rarr;</span></a></div>
     </div>
   </section>
 
@@ -370,8 +376,8 @@ footer { background:var(--oxblood-deep); color:rgba(245,239,227,.7); }
     <img class="flogo" src="img/nwg-lockup-ivory.svg" alt="The Milliner. Signature Residences, 410 Main Street.">
     <address><b>The Milliner</b>410 Main Street, Orange, NJ 07050<br>livethemilliner.com</address>
     <div class="credits">
-      <div class="by"><span>A project by</span><img src="img/atlume-cream.png" alt="Atlume"></div>
-      <span>Architecture &middot; John Saracco Architect<br>Interiors &middot; Kivi Weber Design Group</span>
+      <div class="by"><span>A project by</span><img src="img/atlume-developers-ivory.svg" alt="Atlume Developers"></div>
+      <dl class="team"><dt>Architecture</dt><dd>John Saracco Architect</dd><dt>Interiors</dt><dd>Kivi Weber Design Group</dd></dl>
     </div>
     <div class="eho">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 2 13h3v15h22V13h3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 16h12M10 21h12" stroke="currentColor" stroke-width="2.2"/></svg>
@@ -381,7 +387,7 @@ footer { background:var(--oxblood-deep); color:rgba(245,239,227,.7); }
   </div>
 </footer>
 
-<script>/* paste the Google Apps Script web-app URL here to start saving entries */ window.WL_ENDPOINT = '';</script>
+<script>/* Google Apps Script web app: saves entries to "The Milliner – Priority List signups" */ window.WL_ENDPOINT = 'https://script.google.com/macros/s/AKfycbw2YZc1c3zuKauNODttaGxEHpwJpRUcfI3GqiQpPLxPe_8KVjs9cl78N4U8ykTC2kYq/exec';</script>
 <script src="wl.js"></script>
 <script>
 (function () {
