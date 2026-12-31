@@ -199,6 +199,19 @@ footer { background:var(--oxblood-deep); color:rgba(245,239,227,.7); }
 .eho svg { width:30px; height:30px; }
 .legal { flex-basis:100%; margin:0; border-top:1px solid rgba(245,239,227,.14); padding-top:18px; font-size:12px; color:rgba(245,239,227,.72); }
 
+/* Desktop hero: hugs the screen edge instead of the 1320px page column, so the logo and
+   headline sit over the trees and sky and leave the building and its entrance sign clear. */
+@media (min-width:701px) {
+  .hero-in.wrap { max-width:2400px;
+    padding-left:max(clamp(32px,4vw,96px), env(safe-area-inset-left,0px));
+    padding-right:max(clamp(32px,4vw,96px), env(safe-area-inset-right,0px));
+    padding-top:max(clamp(24px,2.4vw,48px), env(safe-area-inset-top,0px)); }
+  .logo { width:clamp(220px,16vw,260px); }
+  .headline .sw { font-size:clamp(56px,5vw,104px); padding-left:0; }
+  .headline .sc { font-size:clamp(52px,5vw,104px); margin-left:0; }
+  .headline .sw2 { margin-left:1.6em; }
+}
+
 @media (max-width:900px) {
   .intro { grid-template-columns:minmax(0,1fr); align-items:start; }
   .gal { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:34px; }
@@ -294,12 +307,12 @@ footer { background:var(--oxblood-deep); color:rgba(245,239,227,.7); }
     </div>
   </section>
 
-  <p class="sr">Amenities: full spa with hot tub, sauna and cold tub; fitness center and Pilates studio; business center and private offices; the Felt Room espresso bar; lobby lounge.</p>
+  <p class="sr">Amenities: full wellness center with hot tub, sauna and cold tub; fitness center and Pilates studio; business center and private offices; the Felt Room espresso bar; lobby lounge.</p>
   <div class="band-wrap">
   <div class="band" aria-hidden="true">
     <div class="band-track">
-      <span>Full spa <i></i> Hot tub, sauna &amp; cold tub <i></i> Fitness center &amp; Pilates studio <i></i> Business center &amp; private offices <i></i> The Felt Room espresso bar <i></i> Lobby lounge <i></i> 410 Main Street, Orange <i></i> Coming soon <i></i></span>
-      <span>Full spa <i></i> Hot tub, sauna &amp; cold tub <i></i> Fitness center &amp; Pilates studio <i></i> Business center &amp; private offices <i></i> The Felt Room espresso bar <i></i> Lobby lounge <i></i> 410 Main Street, Orange <i></i> Coming soon <i></i></span>
+      <span>Full Wellness Center <i></i> Hot tub, sauna &amp; cold tub <i></i> Fitness center &amp; Pilates studio <i></i> Business center &amp; private offices <i></i> The Felt Room espresso bar <i></i> Lobby lounge <i></i> 410 Main Street, Orange <i></i> Coming soon <i></i></span>
+      <span>Full Wellness Center <i></i> Hot tub, sauna &amp; cold tub <i></i> Fitness center &amp; Pilates studio <i></i> Business center &amp; private offices <i></i> The Felt Room espresso bar <i></i> Lobby lounge <i></i> 410 Main Street, Orange <i></i> Coming soon <i></i></span>
     </div>
   </div>
   </div>
